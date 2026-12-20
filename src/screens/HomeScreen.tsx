@@ -46,21 +46,44 @@ export default function HomeScreen({ navigation }: Props) {
     [api],
   );
 
-  if (error && !episodes) return <ErrorState message={error} onRetry={load} />;
-  if (!episodes) return <Loading label="Loading latest episodes…" />;
-
   const showingGenre = genre !== null;
+
+  // The header (search + settings) stays visible in every state: when the
+  // server address is wrong, Settings is the only way out of the error screen.
+  const header = (
+    <View style={styles.actions}>
+      <Pressable style={styles.searchButton} onPress={() => navigation.navigate('Search')}>
+        <Text style={styles.searchText}>🔍 Search anime</Text>
+      </Pressable>
+      <Pressable
+        style={styles.iconButton}
+        accessibilityLabel="Settings"
+        onPress={() => navigation.navigate('Settings')}>
+        <Text style={styles.searchText}>⚙</Text>
+      </Pressable>
+    </View>
+  );
+
+  if (error && !episodes) {
+    return (
+      <View style={styles.container}>
+        {header}
+        <ErrorState message={error} onRetry={load} />
+      </View>
+    );
+  }
+  if (!episodes) {
+    return (
+      <View style={styles.container}>
+        {header}
+        <Loading label="Loading latest episodes…" />
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
-      <View style={styles.actions}>
-        <Pressable style={styles.searchButton} onPress={() => navigation.navigate('Search')}>
-          <Text style={styles.searchText}>🔍 Search anime</Text>
-        </Pressable>
-        <Pressable style={styles.iconButton} onPress={() => navigation.navigate('Settings')}>
-          <Text style={styles.searchText}>⚙</Text>
-        </Pressable>
-      </View>
+      {header}
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.chips}>
         <Pressable
