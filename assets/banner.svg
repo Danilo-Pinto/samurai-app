@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d0d17"/>
+      <stop offset="1" stop-color="#23233d"/>
+    </linearGradient>
+    <linearGradient id="strip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e63946"/>
+      <stop offset="0.55" stop-color="#f4a261"/>
+      <stop offset="1" stop-color="#7b5ea7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="360" fill="url(#bg)"/>
+  <circle cx="1010" cy="150" r="118" fill="#e63946"/>
+  <line x1="920" y1="252" x2="1096" y2="76" stroke="#f5f3ee" stroke-width="14" stroke-linecap="round"/>
+  <line x1="920" y1="252" x2="962" y2="210" stroke="#141420" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="972" cy="200" r="13" fill="#f4a261"/>
+  <text x="80" y="150" font-family="monospace" font-size="30" fill="#a7a5b8">$ samurai-app --android</text>
+  <text x="76" y="228" font-family="sans-serif" font-size="84" font-weight="800" fill="#f5f3ee">Samurai App</text>
+  <text x="80" y="282" font-family="sans-serif" font-size="32" fill="#a7a5b8">Anime episodes and video, powered by samurai-source</text>
+  <rect y="344" width="1200" height="16" fill="url(#strip)"/>
+</svg>
